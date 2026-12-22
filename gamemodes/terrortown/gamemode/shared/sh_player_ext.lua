@@ -209,10 +209,14 @@ function plymeta:SetRole(subrole, team, forceHooks, suppressEvent)
     end
 
     if SERVER then
-        roleData:GiveRoleLoadout(self, true)
+        local give, take = hook.Run("TTT2DisableRoleLoadout", ply, subrole, oldSubrole)
 
-        if oldSubrole then
-            roles.GetByIndex(oldSubrole):RemoveRoleLoadout(self, true)
+        if not give then
+            roleData:GiveRoleLoadout(self, true, oldSubrole)
+        end
+
+        if not take and oldSubrole then
+            roles.GetByIndex(oldSubrole):RemoveRoleLoadout(self, true, subrole)
         end
     end
 end
@@ -1408,3 +1412,13 @@ function GM:TTT2ModifyRoleLtColor(ply, clr) end
 -- @hook
 -- @realm shared
 function GM:TTT2ModifyRoleBgColor(ply, clr) end
+
+---
+-- This hook determines whether to give the player their role loadout 
+-- @param Player ply The player changing loadout
+-- @param number role subrole id of the given loadout
+-- @param nil|number oldRole subrole id of the players original role
+-- @return bool give loadout, bool take loadout
+-- @hook
+-- @realm server
+function GM:TTT2DisableRoleLoadout(ply, role, oldRole) end

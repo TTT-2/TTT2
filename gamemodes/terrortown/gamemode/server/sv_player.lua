@@ -168,7 +168,7 @@ function GM:PlayerSpawn(ply)
     if ply:IsActive() then
         -- a function to handle the rolespecific stuff that should be done on
         -- rolechange and respawn (while a round is active)
-        ply:GetSubRoleData():GiveRoleLoadout(ply, false)
+        ply:GetSubRoleData():GiveRoleLoadout(ply, false, nil)
 
         events.Trigger(EVENT_RESPAWN, ply)
     else
