@@ -197,14 +197,16 @@ if SERVER then
 
             ignore[#ignore + 1] = self
 
-            tr = tr and tr or util.TraceHull({
-                start = pos,
-                endpos = pos - Vector(0, 0, traceDist),
-                mins = mins,
-                maxs = maxs,
-                filter = ignore,
-                mask = MASK_SOLID,
-            })
+            if not tr then
+                tr = util.TraceHull({
+                    start = pos,
+                    endpos = pos - Vector(0, 0, traceDist),
+                    mins = mins,
+                    maxs = maxs,
+                    filter = ignore,
+                    mask = MASK_SOLID,
+                })
+            end
 
             sound.Play(soundWeld, pos, 75)
 
