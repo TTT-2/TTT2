@@ -12,6 +12,7 @@ All notable changes to TTT2 will be documented here. Inspired by [keep a changel
 
 - Fixed markerVision not relaying engine-native entities out of PVS (by @MrXonte)
 - Fixed thirdperson animations from third-party addons (by @mexikoedi)
+- Fixed the client never being marked as ready in singleplayer, which broke the round state in the HUD (by @ROODAY)
 
 ## [v0.14.6b](https://github.com/TTT-2/TTT2/tree/v0.14.6b) (2026-04-06)
 

@@ -328,6 +328,12 @@ function GM:InitPostEntity()
 
     RunConsoleCommand("_ttt_request_serverlang")
     RunConsoleCommand("_ttt_request_rolelist")
+
+    -- GM:SetupMove is predicted and therefore not called on the client in singleplayer,
+    -- so the player has to be set ready here
+    if game.SinglePlayer() and IsValid(client) then
+        client:SetReady()
+    end
 end
 
 ---

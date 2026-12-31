@@ -273,17 +273,14 @@ local function CacheAllPlayerAvatars(ply)
 end
 
 ---
--- SetupMove is called before the engine process movements. This allows us
--- to override the players movement.
--- @param Player ply The @{Player} that sets up its movement
--- @param CMoveData mv The move data to override/use
--- @param CUserCmd cmd The command data
--- @hook
+-- Marks the local @{Player} as ready and notifies the server about it. Does nothing
+-- if the player is already ready.
+-- @note This is called in the first call of @{GM:SetupMove}. In singleplayer it is called in
+-- @{GM:InitPostEntity} instead, because predicted hooks aren't called on the client there.
+-- @internal
 -- @realm client
--- @ref https://wiki.facepunch.com/gmod/GM:SetupMove
--- @local
-function GM:SetupMove(ply, mv, cmd)
-    if not IsValid(ply) or ply:IsReady() then
+function plymeta:SetReady()
+    if self:IsReady() then
         return
     end
 
@@ -300,7 +297,7 @@ function GM:SetupMove(ply, mv, cmd)
 
     ---
     -- @realm shared
-    hook.Run("TTT2PlayerReady", ply)
+    hook.Run("TTT2PlayerReady", self)
 
     -- check if a resolution change happened while
     -- the gamemode was inactive
@@ -314,7 +311,25 @@ function GM:SetupMove(ply, mv, cmd)
     end
 
     -- Cache avatars for all players currently on the server
-    CacheAllPlayerAvatars(ply)
+    CacheAllPlayerAvatars(self)
+end
+
+---
+-- SetupMove is called before the engine process movements. This allows us
+-- to override the players movement.
+-- @param Player ply The @{Player} that sets up its movement
+-- @param CMoveData mv The move data to override/use
+-- @param CUserCmd cmd The command data
+-- @hook
+-- @realm client
+-- @ref https://wiki.facepunch.com/gmod/GM:SetupMove
+-- @local
+function GM:SetupMove(ply, mv, cmd)
+    if not IsValid(ply) or ply:IsReady() then
+        return
+    end
+
+    ply:SetReady()
 end
 
 net.Receive("TTT2NotifyPlayerReadyOnClients", function()
