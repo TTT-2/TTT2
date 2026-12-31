@@ -214,7 +214,8 @@ if CLIENT then
                 if IsValid(tgt) and tgt:IsPlayer() then
                     text = tgt:Nick()
                 else
-                    text = L[self.roundstate_string[round_state]]
+                    -- the round state is unknown until the server has sent it for the first time
+                    text = L[self.roundstate_string[round_state] or "round_wait"]
                 end
             end
 
