@@ -172,7 +172,8 @@ if CLIENT then
             if round_state == ROUND_ACTIVE then
                 text = L[client:GetSubRoleData().name]
             else
-                text = L[self.roundstate_string[round_state]]
+                -- the round state is unknown until the server has sent it for the first time
+                text = L[self.roundstate_string[round_state] or "round_wait"]
             end
 
             self:ShadowedText(
@@ -282,7 +283,7 @@ if CLIENT then
             draw.RoundedBox(8, x, round_y, time_x, height, bg_colors.noround)
 
             -- Draw current round state
-            local text = L[self.roundstate_string[gameloop.GetRoundState()]]
+            local text = L[self.roundstate_string[gameloop.GetRoundState()] or "round_wait"]
 
             self:ShadowedText(
                 text,
