@@ -776,10 +776,11 @@ local function PrecacheArc(id, x, y, radius, thickness, angleStart, angleEnd, ro
         }
     end
 
-    local inn = #inner2 * 2
+    -- two triangles are needed between each pair of neighboring points
+    local triangleCount = (#inner2 - 1) * 2
 
     -- Triangulize the points.
-    for tri = 1, inn do -- twice as many triangles as there are degrees.
+    for tri = 1, triangleCount do
         local p1, p2, p3
 
         p1 = outer2[mathFloor(tri * 0.5) + 1]
