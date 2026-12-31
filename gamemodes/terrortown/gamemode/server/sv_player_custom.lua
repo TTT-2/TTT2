@@ -281,7 +281,10 @@ function GM:TTT2UpdateSubrolePlayermodel(ply, doSetModel)
     -- I am unsure what problems, exactly, though it likely has to do with some part of the work
     -- done in plymeta:SetModel.
     if doSetModel and customization.cv.playermodels.enforce:GetBool() then
-        ply:SetModel(ply:GetSubRoleModel())
+        local srModel = ply:GetSubRoleModel()
+        if srModel then
+            ply:SetModel(srModel)
+        end
     end
 
     -- Always clear color state before invoking TTTPlayerSetColor
