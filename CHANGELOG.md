@@ -8,6 +8,7 @@ All notable changes to TTT2 will be documented here. Inspired by [keep a changel
 
 - Added momentary_rot_button to targetID (by @MrXonte)
 - Added a how to play guide to the gameplay page of the F1 guide menu (by @Nosebody)
+- Added hooks for disabling the giving/taking of role loadouts (by @Lucifixion)
 
 ### Fixed
 
